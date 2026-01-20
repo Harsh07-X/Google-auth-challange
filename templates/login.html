@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | MyApp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center">
+
+  <!-- Card -->
+  <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-8">
+    
+    <!-- Logo / Title -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Welcome Back 👋</h1>
+      <p class="text-gray-500 mt-2">Sign in to continue</p>
+    </div>
+
+    <!-- Google Login Button -->
+    <button
+      id="googleLogin"
+      class="w-full flex items-center justify-center gap-3 border border-gray-300 rounded-lg py-3 hover:bg-gray-50 transition font-medium"
+    >
+      <img
+        src="https://www.svgrepo.com/show/475656/google-color.svg"
+        alt="Google"
+        class="w-5 h-5"
+      />
+      Continue with Google
+    </button>
+
+    <!-- Divider -->
+    <div class="flex items-center my-6">
+      <div class="flex-grow border-t"></div>
+      <span class="px-3 text-gray-400 text-sm">Secure Login</span>
+      <div class="flex-grow border-t"></div>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-sm text-gray-500">
+      By continuing, you agree to our
+      <span class="text-indigo-600 font-medium">Terms & Privacy</span>
+    </p>
+  </div>
+
+  <!-- Hidden form -->
+  <form id="loginForm" method="POST" action="/login">
+    <input type="hidden" name="idToken" id="idToken">
+  </form>
+
+  <!-- Firebase MODULAR SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAtJwuzi5M0DH_2QLV8h5Zenzh8J67Cu50",
+      authDomain: "auth-65583.firebaseapp.com",
+      projectId: "auth-65583",
+      storageBucket: "auth-65583.firebasestorage.app",
+      messagingSenderId: "94638437609",
+      appId: "1:94638437609:web:781b542274f8a030ae2c78"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    document.getElementById("googleLogin").addEventListener("click", () => {
+      signInWithPopup(auth, provider)
+        .then(res => res.user.getIdToken())
+        .then(token => {
+          document.getElementById("idToken").value = token;
+          document.getElementById("loginForm").submit();
+        })
+        .catch(err => {
+          alert(err.message);
+          console.error(err);
+        });
+    });
+  </script>
+
+</body>
+</html>
