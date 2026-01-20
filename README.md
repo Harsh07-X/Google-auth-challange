@@ -30,3 +30,20 @@ A clean MVP authentication system using **Firebase Authentication**,
 
 ## 📁 Project Structure
 
+```
+User Browser
+   │
+   ▼
+Frontend (HTML + JS + Firebase Auth)
+   │
+   │  Firebase ID Token
+   ▼
+Flask Backend (API)
+   │
+   │  firebase_admin.verify_id_token()
+   ▼
+Firebase Admin SDK
+   │
+   ▼
+Cloud Firestore ye architecture flow bana ke dede bhai bass
+```
