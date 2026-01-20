@@ -1,3 +1,4 @@
 .env
 env/
 __pycche__/
+firebase_config.json
